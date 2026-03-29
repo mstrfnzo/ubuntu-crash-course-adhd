@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omar's Ubuntu Crash Course + ADHD Productivity Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f18;
+    --surface: #141724;
+    --surface2: #1c2035;
+    --border: #2a2f4a;
+    --title: #f97316;        /* orange */
+    --subtitle: #a78bfa;     /* purple */
+    --heading: #34d399;      /* green */
+    --subheading: #60a5fa;   /* blue */
+    --body: #e2e8f0;
+    --muted: #94a3b8;
+    --accent1: #f43f5e;      /* pink/red */
+    --accent2: #fbbf24;      /* yellow */
+    --code-bg: #0a0c14;
+    --code-border: #1e2640;
+    --bold-color: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--body);
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    padding: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,15,24,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+    padding: 10px 24px;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  nav a:hover { color: var(--title); border-color: var(--title); background: rgba(249,115,22,.08); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d0f18 0%, #141724 40%, #1a1040 100%);
+    padding: 64px 40px 48px;
+    text-align: center;
+    border-bottom: 2px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute;
+    top:-80px; left:50%;
+    transform:translateX(-50%);
+    width:600px; height:600px;
+    background: radial-gradient(circle, rgba(167,139,250,0.12) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(249,115,22,.15);
+    border: 1px solid rgba(249,115,22,.4);
+    color: var(--title);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: var(--title);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--subtitle); }
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-top: 56px;
+    scroll-margin-top: 60px;
+  }
+
+  /* ── TYPOGRAPHY HIERARCHY ── */
+  .t-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--title);
+    border-left: 5px solid var(--title);
+    padding-left: 16px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .t-subtitle {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--subtitle);
+    margin: 32px 0 10px;
+  }
+  .t-heading {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--heading);
+    margin: 22px 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .t-heading::before { content: '▸'; font-size: .9rem; }
+  .t-subheading {
+    font-size: .95rem;
+    font-weight: 800;
+    color: var(--subheading);
+    margin: 14px 0 4px;
+  }
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--title), transparent);
+    margin: 8px 0 20px;
+    opacity: .4;
+  }
+
+  /* ── BIONIC-STYLE READING ── */
+  /* We bold the first half of key words using <b> tags in the HTML */
+  b.bio { color: var(--bold-color); font-weight: 800; }
+
+  p { margin-bottom: 12px; }
+
+  /* ── CODE BLOCKS ── */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-left: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 12px 0 20px;
+    overflow-x: auto;
+    position: relative;
+  }
+  .code-block code {
+    font-family: 'DM Mono', monospace;
+    font-size: .88rem;
+    color: #a5f3fc;
+    white-space: pre;
+  }
+  .code-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    color: var(--muted);
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* ── CHEAT TABLE ── */
+  .cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: .9rem;
+  }
+  .cheat-table th {
+    background: var(--surface2);
+    color: var(--subtitle);
+    font-family: 'Syne', sans-serif;
+    font-size: .8rem;
+    letter-spacing: 1px;
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--border);
+  }
+  .cheat-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .cheat-table tr:hover td { background: var(--surface2); }
+  .cheat-table td:first-child {
+    font-family: 'DM Mono', monospace;
+    color: #6ee7b7;
+    white-space: nowrap;
+    font-size: .83rem;
+  }
+  .cheat-table td:last-child { color: var(--muted); }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--subtitle); transform: translateY(-2px); }
+  .card-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .card-title { font-weight: 800; color: var(--subheading); font-size: .95rem; margin-bottom: 6px; }
+  .card-desc { color: var(--muted); font-size: .85rem; line-height: 1.5; }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-left: 4px solid;
+    font-size: .92rem;
+  }
+  .callout.tip { background: rgba(52,211,153,.07); border-color: var(--heading); }
+  .callout.warn { background: rgba(251,191,36,.07); border-color: var(--accent2); }
+  .callout.danger { background: rgba(244,63,94,.07); border-color: var(--accent1); }
+  .callout.info { background: rgba(96,165,250,.07); border-color: var(--subheading); }
+  .callout-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .callout.tip .callout-label { color: var(--heading); }
+  .callout.warn .callout-label { color: var(--accent2); }
+  .callout.danger .callout-label { color: var(--accent1); }
+  .callout.info .callout-label { color: var(--subheading); }
+
+  /* ── ADHD TOOLS ── */
+  .adhd-pill {
+    display: inline-block;
+    background: rgba(167,139,250,.15);
+    border: 1px solid rgba(167,139,250,.35);
+    color: var(--subtitle);
+    font-size: .8rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin: 3px 2px;
+  }
+  .strategy-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+  }
+  .strategy-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: rgba(167,139,250,.3);
+    float: left;
+    margin-right: 14px;
+    line-height: 1;
+  }
+  .strategy-title { font-weight: 800; color: var(--subtitle); margin-bottom: 4px; }
+  .strategy-body { color: var(--muted); font-size: .9rem; }
+
+  /* ── MEDS INFO ── */
+  .med-card {
+    background: linear-gradient(135deg, rgba(244,63,94,.06), rgba(167,139,250,.06));
+    border: 1px solid rgba(244,63,94,.25);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 16px 0;
+  }
+
+  /* ── KEYBOARD SHORTCUTS ── */
+  kbd {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-bottom: 3px solid var(--border);
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: .78rem;
+    color: var(--accent2);
+    margin: 1px;
+  }
+
+  /* ── PROGRESS BADGES ── */
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .badge {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: .8rem;
+    font-weight: 700;
+    border: 1px solid;
+  }
+  .badge.green { color: var(--heading); border-color: var(--heading); background: rgba(52,211,153,.1); }
+  .badge.orange { color: var(--title); border-color: var(--title); background: rgba(249,115,22,.1); }
+  .badge.blue { color: var(--subheading); border-color: var(--subheading); background: rgba(96,165,250,.1); }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 32px 0;
+  }
+  .toc-title { font-family: 'Syne', sans-serif; color: var(--subtitle); font-weight: 700; margin-bottom: 14px; font-size: 1rem; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin-bottom: 6px; }
+  .toc a { color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
+  .toc a:hover { color: var(--title); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--muted);
+    font-size: .82rem;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#linux-basics">🐧 Linux 101</a>
+  <a href="#filesystem">📁 Filesystem</a>
+  <a href="#commands">⚡ Commands</a>
+  <a href="#permissions">🔐 Permissions</a>
+  <a href="#networking">🌐 Networking</a>
+  <a href="#cheatsheet">📋 Cheat Sheet</a>
+  <a href="#adhd">🧠 ADHD</a>
+  <a href="#adderall">💊 Adderall</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">OMAR'S FIELD MANUAL</div>
+  <h1>Ubuntu Linux <span>Crash Course</span><br>+ ADHD Productivity Guide</h1>
+  <p>Color-coded. Bold-first. Built for a brain that moves fast.<br>No fluff — just what you need to know.</p>
+</div>
+
+<div class="container">
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <div class="toc-title">📖 WHAT'S INSIDE</div>
+    <ol>
+      <li><a href="#linux-basics">Linux 101 — What is Ubuntu, the terminal, and how it all fits together</a></li>
+      <li><a href="#filesystem">The Filesystem — Where everything lives</a></li>
+      <li><a href="#commands">Essential Commands — Your daily toolkit</a></li>
+      <li><a href="#permissions">Permissions & sudo — Who can do what</a></li>
+      <li><a href="#networking">Networking Basics — IPs, ports, and pinging stuff</a></li>
+      <li><a href="#cheatsheet">🔥 The Big Cheat Sheet — Print this. Pin it. Live by it.</a></li>
+      <li><a href="#adhd">ADHD Productivity System — Finish what you start</a></li>
+      <li><a href="#adderall">Adderall & You — What to know before talking to a doctor</a></li>
+    </ol>
+  </div>
+
+  <!-- ═══════════════════════════════════ SECTION 1 ═══════════ -->
+  <div class="section" id="linux-basics">
+    <h2 class="t-title">🐧 Linux 101</h2>
+    <div class="section-divider"></div>
+
+    <h3 class="t-subtitle">What IS Linux / Ubuntu?</h3>
+    <p>
+      <b class="bio">Linux</b> is an <b class="bio">open-source</b> operating system — think of it like Windows or macOS, but <b class="bio">free</b>, <b class="bio">customizable</b>, and way more powerful under the hood. <b class="bio">Ubuntu</b> is the most popular <b class="bio">"flavor"</b> of Linux — it's Linux with a friendly face bolted on.
+    </p>
+    <p>
+      <b class="bio">Why</b> does it matter for you, Omar? Your home lab runs on Ubuntu. Your WSL2 terminal IS Ubuntu. Every server you'll ever manage will probably run some form of Linux. This is the <b class="bio">language of infrastructure.</b>
+    </p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🖥️</div>
+        <div class="card-title">The Desktop</div>
+        <div class="card-desc">GNOME is Ubuntu's default desktop. Looks like a mix of macOS and Windows. You can ignore it — the terminal is where the power is.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⬛</div>
+        <div class="card-title">The Terminal</div>
+        <div class="card-desc">A text-based window where you type commands. Also called: shell, bash, command line, CLI. This is your main tool.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🐚</div>
+        <div class="card-title">Bash / Shell</div>
+        <div class="card-desc">The language the terminal speaks. When you type commands, bash interprets them and makes things happen.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔧</div>
+        <div class="card-title">Package Manager</div>
+        <div class="card-desc">Ubuntu uses <code>apt</code> — it's like an app store for the terminal. Install, update, remove software instantly.</div>
+      </div>
+    </div>
+
+    <h3 class="t-heading">Opening the Terminal</h3>
+    <p>In Ubuntu desktop: press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>. In WSL2 on Windows: open your Windows Terminal and select the Ubuntu tab.</p>
+
+    <h3 class="t-heading">The Prompt — What You're Looking At</h3>
+    <div class="code-block">
+      <span class="code-label">BASH</span>
+      <code>dvader@DeathStar:~$</code>
+    </div>
+    <p>
+      <span style="color:var(--heading)">dvader</span> = your username &nbsp;|&nbsp;
+      <span style="color:var(--subtitle)">DeathStar</span> = your machine name &nbsp;|&nbsp;
+      <span style="color:var(--accent2)">~</span> = you're in your home folder &nbsp;|&nbsp;
+      <span style="color:var(--body)">$</span> = you're a regular user (# means root/admin)
+    </p>
+
+    <div class="callout tip">
+      <div class="callout-label">💡 TIP</div>
+      <b class="bio">Tab</b> is your <b class="bio">best friend</b> in the terminal. Start typing a command or filename and press <kbd>Tab</kbd> — it auto-completes. Press it <b class="bio">twice</b> to see all possible matches.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SECTION 2 ═══════════ -->
+  <div class="section" id="filesystem">
+    <h2 class="t-title">📁 The Filesystem</h2>
+    <div class="section-divider"></div>
+    <p>
+      <b class="bio">Linux</b> has one giant <b class="bio">tree</b> of folders. No "C: drive" or "D: drive" — everything <b class="bio">branches</b> from a single root: <code style="color:var(--accent2)">/</code> (just a forward slash). Think of it like a family tree where <code>/</code> is the ancestor of everything.
+    </p>
+
+    <h3 class="t-subtitle">Key Folders to Know</h3>
+    <table class="cheat-table">
+      <tr><th>Path</th><th>What it is</th></tr>
+      <tr><td>/</td><td>Root — the very top of everything. Like the C:\ of Linux.</td></tr>
+      <tr><td>/home/dvader</td><td>YOUR home folder. All your personal files live here. Shortcut: <code>~</code></td></tr>
+      <tr><td>/etc</td><td>Config files. Think of this as the Settings folder for the whole system.</td></tr>
+      <tr><td>/var/log</td><td>Log files. When things break, look here first.</td></tr>
+      <tr><td>/tmp</td><td>Temporary files. Gets wiped on reboot. Don't store anything important here.</td></tr>
+      <tr><td>/usr/bin</td><td>Where most programs/commands live (ls, cp, python3, etc.)</td></tr>
+      <tr><td>/mnt or /media</td><td>External drives, USB sticks, mounted filesystems.</td></tr>
+      <tr><td>/proc</td><td>Virtual folder — live info about running processes. Weird but useful.</td></tr>
+    </table>
+
+    <h3 class="t-heading">Paths — Absolute vs Relative</h3>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">Absolute Path</div>
+        <div class="card-desc">Starts with <code>/</code>. Full address from root.<br><br>Example: <code style="color:#6ee7b7">/home/dvader/documents</code></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Relative Path</div>
+        <div class="card-desc">Relative to WHERE you currently are.<br><br>If you're in <code>/home/dvader</code>, typing <code style="color:#6ee7b7">documents</code> gets you there.</div>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-label">📍 REMEMBER</div>
+      <code>.</code> means "the current folder" &nbsp;|&nbsp; <code>..</code> means "go up one folder" &nbsp;|&nbsp; <code>~</code> means "my home folder." These three shortcuts will save you thousands of keystrokes.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SECTION 3 ═══════════ -->
+  <div class="section" id="commands">
+    <h2 class="t-title">⚡ Essential Commands</h2>
+    <div class="section-divider"></div>
+    <p><b class="bio">Every</b> command follows this pattern: <code style="color:var(--accent2)">command [options] [target]</code>. Options start with a dash. Not every command needs options or a target.</p>
+
+    <h3 class="t-subtitle">Navigation</h3>
+    <div class="code-block">
+      <span class="code-label">BASH — NAVIGATION</span>
+      <code>pwd                    # Where am I right now? (Print Working Directory)
+ls                     # List files in current folder
+ls -la                 # List ALL files (including hidden) with details
+cd Documents           # Go INTO the Documents folder
+cd ..                  # Go UP one folder
+cd ~                   # Go HOME (your home folder)
+cd /                   # Go to the very root of everything
+cd -                   # Go back to wherever you just were</code>
+    </div>
+
+    <h3 class="t-subtitle">Files & Folders</h3>
+    <div class="code-block">
+      <span class="code-label">BASH — FILES</span>
+      <code>mkdir myfolder                 # Make a new folder called myfolder
+mkdir -p a/b/c                 # Make nested folders (a, inside it b, inside it c)
+touch myfile.txt               # Create an empty file
+cp file.txt backup.txt         # Copy file.txt → backup.txt
+cp -r folder1 folder2          # Copy entire folder (recursively)
+mv file.txt /home/dvader/      # Move file to home folder
+mv oldname.txt newname.txt     # Rename a file (mv = move/rename)
+rm file.txt                    # Delete a file PERMANENTLY (no recycle bin!)
+rm -rf myfolder                # Delete a folder and everything in it ⚠️</code>
+    </div>
+
+    <div class="callout danger">
+      <div class="callout-label">⚠️ DANGER ZONE</div>
+      <code>rm -rf</code> is <b>permanent and instant</b>. There is no Undo, no Recycle Bin. Double-check before running it. Never run <code>rm -rf /</code> — that deletes your entire system.
+    </div>
+
+    <h3 class="t-subtitle">Reading Files</h3>
+    <div class="code-block">
+      <span class="code-label">BASH — READING</span>
+      <code>cat file.txt           # Print entire file to screen (good for small files)
+less file.txt          # Read file page by page (press Q to quit)
+head -n 20 file.txt    # Show first 20 lines
+tail -n 20 file.txt    # Show last 20 lines
+tail -f /var/log/syslog  # LIVE tail — watch a log file in real time (Ctrl+C to stop)</code>
+    </div>
+
+    <h3 class="t-subtitle">Searching</h3>
+    <div class="code-block">
+      <span class="code-label">BASH — SEARCH</span>
+      <code>grep "error" file.txt          # Find lines containing "error" in a file
+grep -r "ollama" /etc/          # Search recursively through a folder
+grep -i "Error" file.txt        # Case-insensitive search
+find / -name "myfile.txt"       # Find a file by name anywhere on the system
+find /home -name "*.log"        # Find all .log files in /home</code>
+    </div>
+
+    <h3 class="t-subtitle">System Info</h3>
+    <div class="code-block">
+      <span class="code-label">BASH — SYSTEM</span>
+      <code>uname -a               # Kernel version and system info
+hostname               # Your machine's name
+whoami                 # Your current username
+df -h                  # Disk space usage (human-readable)
+free -h                # RAM usage
+top                    # Live process monitor (like Task Manager). Q to quit.
+htop                   # Prettier version of top (install first: sudo apt install htop)
+uptime                 # How long the system has been running</code>
+    </div>
+
+    <h3 class="t-subtitle">Package Management (apt)</h3>
+    <div class="code-block">
+      <span class="code-label">BASH — APT (software installer)</span>
+      <code>sudo apt update                    # Refresh the list of available packages
+sudo apt upgrade                   # Install all pending updates
+sudo apt install htop              # Install a program (htop in this example)
+sudo apt remove htop               # Remove a program
+sudo apt search "text editor"      # Search for packages matching a term
+apt list --installed               # See everything installed on your system</code>
+    </div>
+
+    <h3 class="t-subtitle">Processes & Services</h3>
+    <div class="code-block">
+      <span class="code-label">BASH — PROCESSES</span>
+      <code>ps aux                         # List all running processes
+kill 1234                      # Kill process with ID 1234
+kill -9 1234                   # Force-kill (when regular kill doesn't work)
+pkill firefox                  # Kill all processes named "firefox"
+
+# Services (systemd)
+sudo systemctl start nginx     # Start a service
+sudo systemctl stop nginx      # Stop a service
+sudo systemctl restart nginx   # Restart a service
+sudo systemctl status nginx    # Check if service is running
+sudo systemctl enable nginx    # Auto-start on boot</code>
+    </div>
+
+    <h3 class="t-subtitle">The Pipe — Combining Commands</h3>
+    <p>The <code>|</code> (pipe) character takes the <b class="bio">output</b> of one command and feeds it as the <b class="bio">input</b> to another. It's like a hose connecting two tools.</p>
+    <div class="code-block">
+      <span class="code-label">BASH — PIPES</span>
+      <code>ps aux | grep ollama           # Show processes, then filter for "ollama"
+cat file.txt | grep "error"    # Read file, then show only lines with "error"
+ls -la | less                  # List files, then scroll through the output</code>
+    </div>
+
+    <h3 class="t-subtitle">Redirecting Output</h3>
+    <div class="code-block">
+      <span class="code-label">BASH — REDIRECT</span>
+      <code>echo "Hello" > file.txt        # Write "Hello" into file.txt (overwrites)
+echo "More" >> file.txt        # APPEND "More" to file.txt (keeps existing content)
+command 2> errors.txt          # Send error messages to a file
+command > output.txt 2>&1      # Send BOTH normal output AND errors to a file</code>
+    </div>
+
+    <h3 class="t-subtitle">Text Editing with nano</h3>
+    <p><b class="bio">nano</b> is the simplest terminal text editor. Use it to edit config files.</p>
+    <div class="code-block">
+      <span class="code-label">BASH — NANO</span>
+      <code>nano myfile.txt            # Open (or create) a file in nano
+
+# Inside nano:
+# Ctrl+O → Save (then press Enter to confirm)
+# Ctrl+X → Exit
+# Ctrl+K → Cut a line
+# Ctrl+U → Paste a line
+# Ctrl+W → Search for text</code>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SECTION 4 ═══════════ -->
+  <div class="section" id="permissions">
+    <h2 class="t-title">🔐 Permissions & sudo</h2>
+    <div class="section-divider"></div>
+
+    <h3 class="t-subtitle">sudo — Doing Things as Admin</h3>
+    <p>
+      <b class="bio">sudo</b> = "Super User DO." It runs a command as the <b class="bio">root</b> (admin) user. Think of it as "Run as Administrator" in Windows. You'll use this constantly.
+    </p>
+    <div class="code-block">
+      <span class="code-label">BASH</span>
+      <code>sudo apt update            # Run apt update as admin
+sudo nano /etc/hosts       # Edit a system file (regular users can't touch /etc)
+sudo su                    # Switch TO the root user entirely (use sparingly)</code>
+    </div>
+
+    <h3 class="t-subtitle">File Permissions — The rwx System</h3>
+    <p>Every file has 3 sets of permissions: for the <b class="bio">owner</b>, the <b class="bio">group</b>, and <b class="bio">everyone else</b>. Each set has 3 letters: <code>r</code> (read), <code>w</code> (write), <code>x</code> (execute).</p>
+    <div class="code-block">
+      <span class="code-label">EXAMPLE — ls -la output</span>
+      <code>-rwxr-xr-- 1 dvader dvader 4096 Mar 28 myfile.sh
+ ↑↑↑ ↑↑↑ ↑↑↑
+ │   │   └─ others: can read, can NOT write or execute
+ │   └───── group: can read and execute, NOT write
+ └───────── owner (dvader): can read, write, AND execute</code>
+    </div>
+    <div class="code-block">
+      <span class="code-label">BASH — PERMISSIONS</span>
+      <code>chmod +x myscript.sh           # Make a script executable
+chmod 755 myscript.sh          # rwxr-xr-x (standard for scripts)
+chmod 644 myfile.txt           # rw-r--r-- (standard for files)
+chown dvader:dvader file.txt   # Change who OWNS the file</code>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-label">📌 QUICK RULE</div>
+      When you download or create a script and it says "Permission denied" — run <code>chmod +x scriptname.sh</code> then try again.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ SECTION 5 ═══════════ -->
+  <div class="section" id="networking">
+    <h2 class="t-title">🌐 Networking Basics</h2>
+    <div class="section-divider"></div>
+
+    <h3 class="t-subtitle">Key Commands</h3>
+    <div class="code-block">
+      <span class="code-label">BASH — NETWORK</span>
+      <code>ip a                           # Show all network interfaces + IP addresses
+ip addr show eth0              # Show info for eth0 specifically
+ping google.com                # Test if you can reach the internet (Ctrl+C to stop)
+ping 192.168.1.1               # Ping your router/gateway
+curl https://google.com        # Fetch a webpage (good for testing connections)
+wget https://example.com/file  # Download a file from a URL
+ss -tulnp                      # Show what ports are open and what's listening on them
+nmap -sn 192.168.1.0/24        # Scan your local network for devices</code>
+    </div>
+
+    <h3 class="t-subtitle">Key Concepts</h3>
+    <table class="cheat-table">
+      <tr><th>Term</th><th>What it means</th></tr>
+      <tr><td>IP Address</td><td>Your machine's address on the network. Like a street address. 192.168.x.x is local (inside your house). 100.x.x.x is Tailscale.</td></tr>
+      <tr><td>Port</td><td>A numbered "door" on your machine. Port 80 = HTTP. Port 443 = HTTPS. Port 3000 = Open WebUI.</td></tr>
+      <tr><td>localhost</td><td>Refers to YOUR OWN machine. 127.0.0.1 = localhost.</td></tr>
+      <tr><td>SSH</td><td>Secure Shell — log into another machine over the network via terminal. <code>ssh dvader@192.168.1.50</code></td></tr>
+      <tr><td>Firewall</td><td>Controls what traffic is allowed in/out. Ubuntu uses <code>ufw</code>.</td></tr>
+    </table>
+
+    <div class="code-block">
+      <span class="code-label">BASH — UFW FIREWALL</span>
+      <code>sudo ufw status                # Is the firewall on? What rules exist?
+sudo ufw enable                # Turn on the firewall
+sudo ufw allow 22              # Allow SSH (port 22)
+sudo ufw allow 3000            # Allow port 3000 (Open WebUI)
+sudo ufw deny 8080             # Block port 8080
+sudo ufw delete allow 3000     # Remove a rule</code>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-label">🧠 YOUR SETUP</div>
+      Your Tailscale IP is <code>100.84.14.63</code>. Your Yoga 9i runs WSL2 Ubuntu with Ollama + Open WebUI on port 3000. Your router is an ASUS ET9. When something "can't connect," always check: (1) is the service running? <code>systemctl status</code>. (2) is the port open? <code>ss -tulnp</code>. (3) is the firewall blocking it? <code>sudo ufw status</code>.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ CHEAT SHEET ═══════════ -->
+  <div class="section" id="cheatsheet">
+    <h2 class="t-title">📋 The Big Cheat Sheet</h2>
+    <div class="section-divider"></div>
+    <p style="color:var(--muted); margin-bottom:20px;">🖨️ <em>Bookmark this section. Screenshot it. Tape it to your monitor.</em></p>
+
+    <h3 class="t-subtitle">Navigation</h3>
+    <table class="cheat-table">
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td>pwd</td><td>Print current directory</td></tr>
+      <tr><td>ls -la</td><td>List all files with details</td></tr>
+      <tr><td>cd folder</td><td>Enter folder</td></tr>
+      <tr><td>cd ..</td><td>Go up one level</td></tr>
+      <tr><td>cd ~</td><td>Go home</td></tr>
+      <tr><td>cd -</td><td>Go to previous location</td></tr>
+    </table>
+
+    <h3 class="t-subtitle">Files</h3>
+    <table class="cheat-table">
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td>touch file.txt</td><td>Create empty file</td></tr>
+      <tr><td>mkdir -p a/b/c</td><td>Create nested directories</td></tr>
+      <tr><td>cp src dest</td><td>Copy file</td></tr>
+      <tr><td>cp -r src dest</td><td>Copy folder</td></tr>
+      <tr><td>mv src dest</td><td>Move or rename</td></tr>
+      <tr><td>rm file.txt</td><td>Delete file (permanent!)</td></tr>
+      <tr><td>rm -rf folder</td><td>Delete folder + contents (⚠️ careful)</td></tr>
+      <tr><td>cat file.txt</td><td>Print file contents</td></tr>
+      <tr><td>less file.txt</td><td>Scroll through file (Q=quit)</td></tr>
+      <tr><td>nano file.txt</td><td>Edit file in terminal</td></tr>
+    </table>
+
+    <h3 class="t-subtitle">Search</h3>
+    <table class="cheat-table">
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td>grep "word" file.txt</td><td>Find "word" in file</td></tr>
+      <tr><td>grep -r "word" /path</td><td>Recursive search in folder</td></tr>
+      <tr><td>find / -name "file"</td><td>Find file by name</td></tr>
+    </table>
+
+    <h3 class="t-subtitle">System</h3>
+    <table class="cheat-table">
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td>df -h</td><td>Disk space</td></tr>
+      <tr><td>free -h</td><td>RAM usage</td></tr>
+      <tr><td>top / htop</td><td>Task manager</td></tr>
+      <tr><td>ps aux</td><td>All running processes</td></tr>
+      <tr><td>kill PID</td><td>Kill a process by its ID</td></tr>
+      <tr><td>uname -a</td><td>System/kernel info</td></tr>
+      <tr><td>uptime</td><td>How long system has been on</td></tr>
+      <tr><td>history</td><td>Your command history</td></tr>
+      <tr><td>!!</td><td>Repeat last command</td></tr>
+      <tr><td>sudo !!</td><td>Re-run last command as sudo</td></tr>
+    </table>
+
+    <h3 class="t-subtitle">Services (systemctl)</h3>
+    <table class="cheat-table">
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td>sudo systemctl start X</td><td>Start service X</td></tr>
+      <tr><td>sudo systemctl stop X</td><td>Stop service X</td></tr>
+      <tr><td>sudo systemctl restart X</td><td>Restart service X</td></tr>
+      <tr><td>sudo systemctl status X</td><td>Is service X running?</td></tr>
+      <tr><td>sudo systemctl enable X</td><td>Start X on boot</td></tr>
+      <tr><td>sudo systemctl disable X</td><td>Don't start X on boot</td></tr>
+      <tr><td>journalctl -u X -f</td><td>Watch live logs for service X</td></tr>
+    </table>
+
+    <h3 class="t-subtitle">Packages (apt)</h3>
+    <table class="cheat-table">
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td>sudo apt update</td><td>Refresh package list</td></tr>
+      <tr><td>sudo apt upgrade</td><td>Install all updates</td></tr>
+      <tr><td>sudo apt install X</td><td>Install package X</td></tr>
+      <tr><td>sudo apt remove X</td><td>Remove package X</td></tr>
+    </table>
+
+    <h3 class="t-subtitle">Networking</h3>
+    <table class="cheat-table">
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td>ip a</td><td>Show IP addresses</td></tr>
+      <tr><td>ping HOST</td><td>Test connectivity</td></tr>
+      <tr><td>ss -tulnp</td><td>Show open ports</td></tr>
+      <tr><td>curl URL</td><td>Fetch a URL</td></tr>
+      <tr><td>wget URL</td><td>Download a file</td></tr>
+      <tr><td>ssh user@host</td><td>Connect to remote machine</td></tr>
+      <tr><td>sudo ufw status</td><td>Firewall status</td></tr>
+      <tr><td>sudo ufw allow PORT</td><td>Open a port</td></tr>
+    </table>
+
+    <h3 class="t-subtitle">Keyboard Shortcuts (Terminal)</h3>
+    <table class="cheat-table">
+      <tr><th>Shortcut</th><th>What it does</th></tr>
+      <tr><td><kbd>Tab</kbd></td><td>Auto-complete command or filename</td></tr>
+      <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Browse command history</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>STOP whatever is running</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Clear the screen</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>Jump to beginning of line</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Jump to end of line</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Pause/suspend current process</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Log out / close terminal</td></tr>
+    </table>
+  </div>
+
+  <!-- ═══════════════════════════════════ ADHD ═══════════ -->
+  <div class="section" id="adhd">
+    <h2 class="t-title">🧠 ADHD Productivity System</h2>
+    <div class="section-divider"></div>
+
+    <p>
+      <b class="bio">ADHD</b> isn't about being lazy or careless, Omar. Your brain is <b class="bio">wired differently</b> — it's executive function challenges: <b class="bio">starting tasks</b>, <b class="bio">switching between them</b>, and <b class="bio">seeing them through</b>. The goal isn't to fight your brain — it's to <b class="bio">build systems</b> that work WITH it.
+    </p>
+
+    <h3 class="t-subtitle">The Core Problem: The Open Loop</h3>
+    <p>
+      An <b class="bio">"open loop"</b> is any task that's <b class="bio">started but not finished</b> or not written down. ADHD brains juggle dozens of these. They drain mental energy even when you're not actively thinking about them. The fix: <b class="bio">close loops</b> by capturing everything externally — write it down, don't try to remember it.
+    </p>
+
+    <h3 class="t-subtitle">7 Strategies That Actually Work</h3>
+
+    <div class="strategy-box">
+      <div class="strategy-num">1</div>
+      <div class="strategy-title">The Capture System — Get It Out of Your Head</div>
+      <div class="strategy-body">Keep ONE place to dump every task, idea, and thought the moment it appears. Phone note, physical notebook — doesn't matter. The rule: if it pops into your head, it goes in the list IMMEDIATELY. Review it every morning. This stops the "I'll remember it" trap.</div>
+      <div style="clear:both"></div>
+    </div>
+
+    <div class="strategy-box">
+      <div class="strategy-num">2</div>
+      <div class="strategy-title">Time Blocking — Protect Your Hours</div>
+      <div class="strategy-body">Schedule blocks of time for specific things. "9–10 AM: job applications." "2–3 PM: home lab." When the timer ends, stop — even mid-task. This trains your brain that tasks have <em>boundaries</em> and nothing goes on forever. Use Google Calendar or even phone alarms.</div>
+      <div style="clear:both"></div>
+    </div>
+
+    <div class="strategy-box">
+      <div class="strategy-num">3</div>
+      <div class="strategy-title">The Pomodoro Method — Work in Sprints</div>
+      <div class="strategy-body">Work for <strong>25 minutes</strong>, then take a <strong>5-minute break</strong>. Repeat 4 times, then take a 20-minute break. The short sprints make starting way less daunting. "I just have to do 25 minutes." Set a physical timer or use an app like <em>Forest</em> or <em>Pomofocus.io</em>.</div>
+      <div style="clear:both"></div>
+    </div>
+
+    <div class="strategy-box">
+      <div class="strategy-num">4</div>
+      <div class="strategy-title">Body Doubling — Work With Someone Present</div>
+      <div class="strategy-body">ADHD brains often perform better when another person is around — even if they're doing something unrelated. Work at a coffee shop, library, or use virtual body doubling apps like <em>Focusmate</em>. You don't have to talk — just having a witness helps.</div>
+      <div style="clear:both"></div>
+    </div>
+
+    <div class="strategy-box">
+      <div class="strategy-num">5</div>
+      <div class="strategy-title">The 2-Minute Rule — Kill Small Tasks Instantly</div>
+      <div class="strategy-body">If a task takes less than 2 minutes, do it <em>right now</em>. Don't add it to a list. Don't think about it. Just do it. Replying to a quick email, making a 1-sentence note, rinsing a dish — immediate action stops small tasks piling up into an overwhelming mountain.</div>
+      <div style="clear:both"></div>
+    </div>
+
+    <div class="strategy-box">
+      <div class="strategy-num">6</div>
+      <div class="strategy-title">Finish Lines — Define What "Done" Means</div>
+      <div class="strategy-body">ADHD projects often don't finish because "done" was never defined. Before starting any task, write one sentence: "This is done when ___." Example: "Ollama is done when I can send a message in Open WebUI and get a response." Vague tasks never end. Specific tasks do.</div>
+      <div style="clear:both"></div>
+    </div>
+
+    <div class="strategy-box">
+      <div class="strategy-num">7</div>
+      <div class="strategy-title">End-of-Day Shutdown Ritual — Close Every Loop</div>
+      <div class="strategy-body">Spend 5–10 minutes at the end of your workday (or night): review what you finished, move unfinished items to tomorrow's list, and say out loud or write "Shutdown complete." This signals your brain to stop ruminating on open tasks. It sounds silly. It works.</div>
+      <div style="clear:both"></div>
+    </div>
+
+    <h3 class="t-subtitle">Recommended Tools</h3>
+    <div class="badge-row">
+      <span class="adhd-pill">📋 Notion</span>
+      <span class="adhd-pill">✅ Todoist</span>
+      <span class="adhd-pill">🍅 Pomofocus.io</span>
+      <span class="adhd-pill">👥 Focusmate</span>
+      <span class="adhd-pill">🌲 Forest App</span>
+      <span class="adhd-pill">🗂️ Trello</span>
+      <span class="adhd-pill">⏰ Google Calendar</span>
+      <span class="adhd-pill">📓 Physical Notebook</span>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-label">💡 FOR YOUR HOME LAB SPECIFICALLY</div>
+      Keep a <strong>running doc</strong> (Notion or even a .md file in your WSL2 home) of every project with three columns: <em>What I'm doing, Where I left off, Next step</em>. When ADHD pulls you away mid-task, future-Omar will know exactly where to pick up.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ ADDERALL ═══════════ -->
+  <div class="section" id="adderall">
+    <h2 class="t-title">💊 Adderall — What to Know Before Talking to a Doctor</h2>
+    <div class="section-divider"></div>
+
+    <div class="callout info">
+      <div class="callout-label">ℹ️ NOTE</div>
+      I'm not a doctor, Omar. This is general educational info to help you have a more informed conversation with a healthcare provider — not medical advice.
+    </div>
+
+    <div class="med-card">
+      <h3 class="t-subheading" style="margin-top:0">What Adderall Is</h3>
+      <p>
+        <b class="bio">Adderall</b> is a prescription stimulant medication containing <b class="bio">amphetamine salts</b>. It's one of the most commonly prescribed medications for <b class="bio">ADHD</b> in adults and children. It works by increasing levels of <b class="bio">dopamine and norepinephrine</b> in the brain — the neurotransmitters responsible for focus, motivation, and impulse control.
+      </p>
+
+      <h3 class="t-subheading">How It Helps ADHD</h3>
+      <p>For people with ADHD, stimulants like Adderall often have a <b class="bio">paradoxical calming effect</b> — rather than making you hyper, they help the brain regulate itself more normally. Common effects include improved focus, reduced impulsivity, better working memory, and the ability to start and finish tasks.</p>
+
+      <h3 class="t-subheading">Types</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Adderall IR</div>
+          <div class="card-desc">Immediate Release. Kicks in within 30 min, lasts 4–6 hours. Usually taken 2–3x per day.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Adderall XR</div>
+          <div class="card-desc">Extended Release. Lasts 10–12 hours. One dose in the morning. More common for adults.</div>
+        </div>
+      </div>
+
+      <h3 class="t-subheading">Potential Side Effects to Know About</h3>
+      <table class="cheat-table">
+        <tr><th>Side Effect</th><th>Notes</th></tr>
+        <tr><td>Decreased appetite</td><td>Very common, especially in first weeks. Can cause weight loss.</td></tr>
+        <tr><td>Insomnia</td><td>Don't take it too late in the day. XR especially can affect sleep.</td></tr>
+        <tr><td>Increased heart rate</td><td>Normal at therapeutic doses. Important to disclose any heart history to your doctor.</td></tr>
+        <tr><td>Anxiety or irritability</td><td>Usually dose-dependent. Dose adjustment or alternative meds can help.</td></tr>
+        <tr><td>"Rebound" effect</td><td>When it wears off, mood can temporarily dip. Usually brief.</td></tr>
+        <tr><td>Dry mouth</td><td>Drink water. Very common.</td></tr>
+      </table>
+
+      <h3 class="t-subheading">Alternatives Worth Asking About</h3>
+      <p>If your doctor is hesitant about Adderall, or if you want to explore options, these are commonly discussed:</p>
+      <div class="badge-row">
+        <span class="badge green">Vyvanse (lisdexamfetamine)</span>
+        <span class="badge green">Ritalin / Concerta (methylphenidate)</span>
+        <span class="badge blue">Strattera (non-stimulant)</span>
+        <span class="badge blue">Wellbutrin (non-stimulant)</span>
+        <span class="badge orange">Intuniv / Kapvay (non-stimulant)</span>
+      </div>
+
+      <h3 class="t-subheading" style="margin-top:20px">What to Tell Your Doctor</h3>
+      <p>Go in prepared. Tell them:</p>
+      <ul style="color:var(--muted); padding-left:20px; font-size:.9rem; line-height:2;">
+        <li>Specific <b class="bio">symptoms</b> you experience (trouble starting tasks, forgetfulness, hyperfocus on wrong things, etc.)</li>
+        <li>How long you've <b class="bio">experienced these symptoms</b> (ADHD must be present since childhood to diagnose in adults)</li>
+        <li>How it <b class="bio">affects your work</b> (job searching, project coordination, home lab work)</li>
+        <li>Any <b class="bio">anxiety, heart conditions</b>, or medications you're currently taking</li>
+        <li>That you've <b class="bio">already tried</b> behavioral strategies (Pomodoro, time blocking, etc.)</li>
+      </ul>
+
+      <div class="callout warn" style="margin-top:16px">
+        <div class="callout-label">📋 GETTING DIAGNOSED AS AN ADULT</div>
+        In California, you can get an ADHD evaluation from a psychiatrist, your primary care physician, or through telehealth services like <em>Done</em>, <em>Cerebral</em>, or <em>Ahead</em>. A formal evaluation often involves questionnaires and a clinical interview. Most insurance plans cover it. If you don't have insurance, community mental health centers offer sliding-scale fees.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Built for Omar Dominguez — Project Coordinator, Home Lab Enthusiast, Future Linux Power User 🐧<br>
+  <span style="color:var(--title)">dvader@DeathStar</span> — The Empire's systems run on Ubuntu.
+</footer>
+
+</body>
+</html>
